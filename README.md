@@ -16,7 +16,7 @@ PYTHONPATH=src python -m mediscan.select_model      # select, calibrate, save mo
 PYTHONPATH=src streamlit run app/streamlit_app.py   # UI
 PYTHONPATH=src uvicorn mediscan.api:app --reload    # optional REST API (/predict, /symptoms, /health)
 PYTHONPATH=src python -m mediscan.text_experiment   # optional: needs data/raw/Symptom2Disease.csv
-pytest -q && ruff check .
+pytest -q --cov=mediscan && ruff check .
 ```
 
 ## Results

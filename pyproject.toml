@@ -6,7 +6,7 @@ requires-python = ">=3.11"
 dependencies = ["pandas", "numpy", "pyyaml", "rapidfuzz", "scikit-learn", "joblib", "matplotlib", "scipy"]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff", "httpx"]
+dev = ["pytest", "pytest-cov", "ruff", "httpx"]
 app = ["streamlit", "fastapi", "uvicorn"]
 boost = ["xgboost"]
 

@@ -97,3 +97,70 @@ def test_confidence_flag_rules():
     assert confidence_flag(0.9, 0.8, 3, False, c) == "high"
     assert confidence_flag(0.9, 0.8, 3, True, c) == "medium"
     assert confidence_flag(0.2, 0.1, 5, False, c) == "low"
+
+
+def test_fit_temperature_recovers_sharpening():
+    from mediscan.select_model import apply_temperature, fit_temperature
+
+    rng = np.random.default_rng(0)
+    y = rng.integers(0, 4, 400)
+    logits = np.eye(4)[y] * 3 + rng.normal(0, 1.5, (400, 4))
+    P = np.exp(logits) / np.exp(logits).sum(1, keepdims=True)
+    flat = apply_temperature(P, 4.0)  # an over-flat model
+    T = fit_temperature({c: flat[None] for c in ["drop2", "drop3", "keep3", "keep2", "keep1"]}, y)
+    assert T < 1.0  # fitted temperature sharpens it back
+
+
+def test_paired_bootstrap_ci_orders():
+    from mediscan.select_model import paired_bootstrap
+
+    a, b = np.full(100, 0.9), np.full(100, 0.5)
+    lo, hi = paired_bootstrap(a, b, seed=0)
+    assert lo > 0.39 and hi < 0.41
+
+
+def test_confidence_thresholds_ordering():
+    from mediscan.select_model import confidence_thresholds
+
+    rng = np.random.default_rng(1)
+    n, c = 300, 5
+    y = rng.integers(0, c, n)
+    conds = ["drop2", "keep1"]
+    Q, XC = {}, {}
+    for k in conds:
+        P = rng.dirichlet(np.ones(c), n) * 0.3
+        P[np.arange(n), y] += rng.uniform(0, 0.7, n)  # the true class gets more mass
+        Q[k] = (P / P.sum(1, keepdims=True))[None]
+        XC[k] = (rng.random((1, n, 6)) < 0.6).astype(bool)
+    out = confidence_thresholds(Q, XC, y, np.full((c, 6), 0.5), conds)
+    assert out["tau_low"] <= out["tau_high"] - 0.1 + 1e-9
+    assert set(out["overall"]) == {"high", "medium", "low"}
+
+
+@pytest.mark.skipif(
+    not __import__("mediscan.predict", fromlist=["x"]).DEFAULT_ARTIFACT.exists(),
+    reason="no trained artifact",
+)
+def test_saved_model_reproduces_in_fresh_process():
+    import json
+    import subprocess
+    import sys
+
+    cases = [
+        ["itching", "skin_rash", "nodal_skin_eruptions"],
+        ["chest_pain", "breathlessness"],
+        ["headache", "nausea"],
+        "cough and fever",
+    ]
+    code = (
+        "import json,sys\nfrom mediscan.predict import Predictor\np=Predictor.load()\n"
+        "print(json.dumps([p.predict_topk(c,5).predictions for c in json.loads(sys.argv[1])]))"
+    )
+    out = subprocess.run(
+        [sys.executable, "-I", "-c", f"import sys;sys.path.insert(0,'src')\n{code}", json.dumps(cases)],
+        capture_output=True, text=True, check=True,
+    )  # fmt: skip
+    here = Predictor.load()
+    assert json.loads(out.stdout.splitlines()[-1]) == [
+        here.predict_topk(c, 5).predictions for c in cases
+    ]

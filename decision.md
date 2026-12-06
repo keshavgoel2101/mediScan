@@ -296,3 +296,10 @@ ruff check, ruff format --check, pytest on Python 3.12. A fresh clone (no data, 
 (the label-map test read the gitignored `clean.csv`); it now skips when the file is absent. Fresh-clone result: 96 passed,
 6 skipped; locally 101 passed, 1 skipped. The workflow itself has **not run on GitHub** (no remote configured), only its
 steps were reproduced locally.
+
+### D26. Coverage and fresh-process test (last open Phase 8/5 items)
+Coverage on `src/mediscan` was 82% before and is **86%** now (target 70%): `pytest --cov=mediscan`; `pytest-cov` is in the `dev`
+extra. New tests: temperature fitting, paired bootstrap, confidence thresholds, and a fresh-process test (`python -I`, new
+interpreter) that the saved artifact gives exactly the same predictions as the current process (skips without the artifact).
+Lowest coverage: `select_model.run` and `text_experiment` (end-to-end scripts, verified by running them) and `data` CLI.
+**Only open item: XGBoost** (needs `brew install libomp`, a system change I did not make).
