@@ -290,3 +290,9 @@ pyproject, since the notebook is exploration only). Imports `mediscan.data`, no 
 symptoms-per-row histogram, symptom frequency, disease x symptom heatmap, signature symptoms, subset/ambiguity check,
 top similar disease pairs. Every number matches `reports/data_findings.md` (304 unique, mean 7.65 symptoms, 80
 signature symptoms in 32 diseases, 263 same-disease subsets, 17 cross-disease, 0 conflicts). Outputs are stored in the file.
+
+### D25. CI workflow (`.github/workflows/ci.yml`, Phase 8 optional item)
+ruff check, ruff format --check, pytest on Python 3.12. A fresh clone (no data, no artifact) exposed one failing test
+(the label-map test read the gitignored `clean.csv`); it now skips when the file is absent. Fresh-clone result: 96 passed,
+6 skipped; locally 101 passed, 1 skipped. The workflow itself has **not run on GitHub** (no remote configured), only its
+steps were reproduced locally.
