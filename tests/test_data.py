@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import pytest
 
@@ -71,6 +73,7 @@ def test_missing_values_rejected():
         data.clean(pd.DataFrame({"a": [0, 1], "prognosis": ["X", None]}))
 
 
+@pytest.mark.skipif(not Path("data/processed/clean.csv").exists(), reason="run mediscan.data first")
 def test_text_experiment_labels_map_to_known_diseases():
     import pandas as pd
 
