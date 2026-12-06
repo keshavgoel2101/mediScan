@@ -283,3 +283,10 @@ Bridge (matcher -> structured RF): **60% top-3 over all 1,200 texts, 68% where a
 results from 100% (acne, malaria) to 2% (diabetes). The matcher's vocabulary coverage is the bottleneck. I did **not**
 tune the matcher or synonyms on this text: that would turn the OOD test into a training set.
 Still not done: UI toggle for the text model, EDA notebook, `git init`, GitHub Actions, coverage measurement.
+
+### D24. EDA notebook (`notebooks/01_eda.ipynb`, closes D8)
+Built with nbformat and executed with nbclient (ipykernel, nbformat, nbclient installed into the venv; not added to
+pyproject, since the notebook is exploration only). Imports `mediscan.data`, no logic of its own. Contents: class counts raw vs unique,
+symptoms-per-row histogram, symptom frequency, disease x symptom heatmap, signature symptoms, subset/ambiguity check,
+top similar disease pairs. Every number matches `reports/data_findings.md` (304 unique, mean 7.65 symptoms, 80
+signature symptoms in 32 diseases, 263 same-disease subsets, 17 cross-disease, 0 conflicts). Outputs are stored in the file.
