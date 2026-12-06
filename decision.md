@@ -321,3 +321,11 @@ photos:* stock images need licences, and loading them from a third party would c
 offline. Verified by rendering the same CSS/hero in headless Chrome (screenshot read, layout fixed: art no longer crops or
 overlaps the text, pattern made faint). A screenshot of the *live* Streamlit page could not be captured (headless Chrome
 returned a blank page while the websocket app loaded), so widget layout is checked with AppTest only.
+
+### D29. Redesign: from playful to clinical (replaces D28's look)
+Feedback: the cartoon artwork looked childish. Removed capsules, pills, sun, trees, emojis and the pattern of pills.
+Now: navy/slate palette with one blue accent, system font stack, small radii and 1px borders, uppercase section labels,
+a top bar with a logo mark, a navy hero with **monochrome thin-line art** (hospital facade, cross, ECG trace at low opacity),
+a faint plus-mark grid as page background, and a flat result card with a left accent border. Confidence badge for "low" is
+grey, not red. Still all inline SVG, no external requests. Verified by screenshot of the same CSS/hero in headless Chrome and
+AppTest; the live page was not screenshotted (see D28).

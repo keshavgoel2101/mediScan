@@ -6,7 +6,7 @@ from theme import css, hero_html, section
 from mediscan.constants import DISCLAIMER
 from mediscan.predict import Predictor, label_for
 
-st.set_page_config(page_title="mediScan", page_icon="🩺", layout="wide")
+st.set_page_config(page_title="mediScan", layout="wide")
 
 st.markdown(css(), unsafe_allow_html=True)
 
@@ -16,7 +16,7 @@ EXAMPLES = {
     "Stomach": ["stomach_pain", "vomiting", "nausea", "diarrhoea"],
     "Chest (red flag)": ["chest_pain", "breathlessness"],
 }
-CONF_BADGE = {"high": "green", "medium": "orange", "low": "red"}
+CONF_BADGE = {"high": "green", "medium": "orange", "low": "gray"}
 
 
 @st.cache_resource
@@ -57,13 +57,13 @@ with st.sidebar:
 
 # ---------- header ----------
 st.markdown(hero_html(), unsafe_allow_html=True)
-st.markdown(f'<div class="disclaimer"><b>Important.</b> {DISCLAIMER}</div>', unsafe_allow_html=True)
+st.markdown(f'<div class="disclaimer"><b>Important:</b> {DISCLAIMER}</div>', unsafe_allow_html=True)
 
 left, right = st.columns([5, 6], gap="large")
 
 # ---------- input ----------
 with left, st.container(border=True):
-    st.markdown(section(1, "Your symptoms"), unsafe_allow_html=True)
+    st.markdown(section(1, "1 · Your symptoms"), unsafe_allow_html=True)
     tab_pick, tab_text = st.tabs(["Pick from list", "Describe in words"])
     with tab_pick:
         st.multiselect(
@@ -73,7 +73,7 @@ with left, st.container(border=True):
             format_func=label_for,
             placeholder="Search and select symptoms",
         )
-        st.caption("Quick examples")
+        st.caption("Load an example")
         cols = st.columns(len(EXAMPLES))
         for col, (name, syms) in zip(cols, EXAMPLES.items()):
             col.button(
@@ -95,7 +95,7 @@ with left, st.container(border=True):
     symptoms = list(dict.fromkeys([*st.session_state.picked, *matched]))
 
     if symptoms:
-        st.markdown("**Using these symptoms**")
+        st.markdown("**Symptoms in use**")
         st.pills("Using", [label_for(s) for s in symptoms], selection_mode="multi",
                  default=[label_for(s) for s in symptoms], disabled=True,
                  label_visibility="collapsed")  # fmt: skip
@@ -104,7 +104,7 @@ with left, st.container(border=True):
 
 # ---------- results ----------
 with right, st.container(border=True):
-    st.markdown(section(2, "Conditions that fit"), unsafe_allow_html=True)
+    st.markdown(section(2, "2 · Consistent conditions"), unsafe_allow_html=True)
     if not symptoms and not text:
         st.info("Pick or describe at least one symptom to see results.")
     else:
@@ -115,18 +115,17 @@ with right, st.container(border=True):
         if res.urgency:
             what = "; ".join(label_for(f) for f in res.red_flags)
             if res.urgency == "emergency":
-                st.error(
-                    f"**Possible emergency** ({what}). Call emergency services now.", icon="🚨"
-                )
+                st.error(f"**Possible emergency** ({what}). Call emergency services now.")
             else:
-                st.warning(f"**Needs prompt attention** ({what}). See a doctor today.", icon="⚠️")
+                st.warning(f"**Needs prompt attention** ({what}). See a doctor today.")
 
         if not res.predictions:
             st.info(res.message or "No known symptoms were recognised.")
         else:
             top, rest = res.predictions[0], res.predictions[1:]
             st.markdown(
-                f'<div class="top-card"><div class="label">Best match</div><div class="name">{top["disease"]}</div>'
+                f'<div class="top-card"><div><div class="label">Highest-ranked condition</div>'
+                f'<div class="name">{top["disease"]}</div></div>'
                 f'<div class="score">{top["probability"]:.0%}</div></div>',
                 unsafe_allow_html=True,
             )
@@ -143,10 +142,10 @@ with right, st.container(border=True):
             )
 
             if res.followups:
-                st.markdown(section(3, "Does any of this also apply?"), unsafe_allow_html=True)
+                st.markdown(section(3, "3 · Further questions"), unsafe_allow_html=True)
                 for f in res.followups:
                     st.button(
-                        f"＋ {f['question']}",
+                        f"Add: {f['question']}",
                         key=f"f_{f['symptom']}",
                         on_click=add_picked,
                         args=(f["symptom"],),
