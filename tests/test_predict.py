@@ -164,3 +164,8 @@ def test_saved_model_reproduces_in_fresh_process():
     assert json.loads(out.stdout.splitlines()[-1]) == [
         here.predict_topk(c, 5).predictions for c in cases
     ]
+
+
+def test_extra_text_triggers_emergency_for_list_input(predictor):
+    r = predictor.predict_topk(["fever"], extra_text="my father fainted")
+    assert r.urgency == "emergency"

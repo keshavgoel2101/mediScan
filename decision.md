@@ -303,3 +303,12 @@ extra. New tests: temperature fitting, paired bootstrap, confidence thresholds, 
 interpreter) that the saved artifact gives exactly the same predictions as the current process (skips without the artifact).
 Lowest coverage: `select_model.run` and `text_experiment` (end-to-end scripts, verified by running them) and `data` CLI.
 **Only open item: XGBoost** (needs `brew install libomp`, a system change I did not make).
+
+### D27. UI redesign (`app/streamlit_app.py`)
+Wide two-column layout: input on the left, results on the right. Symptom picker and free text now **combine** (tabs, not an
+either/or radio); quick-example buttons; the symptoms in use shown as chips; unrecognised phrases listed. Results: top condition
+as a card, the rest as labelled bars, colour confidence badge, a hint when confidence is low, one-click follow-up buttons that
+add the symptom, sidebar with settings, Clear, and an About note. The disclaimer and the tiered emergency banner stay at the
+top/above results. `predict_topk` got an `extra_text` argument so emergency wording in typed text is still scanned when
+symptoms are passed as a list. Checked with Streamlit's AppTest (examples, red flags, emergency wording, follow-up click: no
+exceptions) and a headless launch; I have **not** looked at it in a browser.

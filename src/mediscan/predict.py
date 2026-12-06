@@ -111,7 +111,10 @@ class Predictor:
         urgency = "emergency" if emergency else ("urgent" if flags else None)
         return flags, urgency
 
-    def predict_topk(self, symptoms: list[str] | str, k: int = 5) -> PredictionResult:
+    def predict_topk(
+        self, symptoms: list[str] | str, k: int = 5, extra_text: str | None = None
+    ) -> PredictionResult:
+        """`extra_text` (list input only) is scanned for emergency wording, nothing else."""
         if k < 1:
             raise ValueError("k must be >= 1")
         raw = symptoms if isinstance(symptoms, str) else None
@@ -122,7 +125,7 @@ class Predictor:
             x_, unknown = self.encoder.transform([list(symptoms)], return_unknown=True)
             names, unmatched = self.encoder.inverse_transform(x_)[0], unknown[0]
         res = PredictionResult(matched_symptoms=names, unmatched_inputs=unmatched)
-        res.red_flags, res.urgency = self._red_flags(names, raw, unmatched)
+        res.red_flags, res.urgency = self._red_flags(names, raw or extra_text, unmatched)
         if not names:
             res.message = NO_MATCH_MESSAGE
             return res
