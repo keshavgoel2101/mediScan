@@ -312,3 +312,12 @@ add the symptom, sidebar with settings, Clear, and an About note. The disclaimer
 top/above results. `predict_topk` got an `extra_text` argument so emergency wording in typed text is still scanned when
 symptoms are passed as a list. Checked with Streamlit's AppTest (examples, red flags, emergency wording, follow-up click: no
 exceptions) and a headless launch; I have **not** looked at it in a browser.
+
+### D28. Professional look and artwork (`app/theme.py`, `.streamlit/config.toml`)
+Teal medical palette (light theme set in `config.toml`), hero banner, numbered section headers, bordered cards, highlighted
+best-match card, styled disclaimer, footer. Background artwork (a hospital with a red cross, capsules, pills, plus marks as a
+faint page pattern and large soft capsules in a corner) is **original SVG drawn in code and inlined as data URIs**. *Why not
+photos:* stock images need licences, and loading them from a third party would contradict "nothing is sent anywhere" and break
+offline. Verified by rendering the same CSS/hero in headless Chrome (screenshot read, layout fixed: art no longer crops or
+overlaps the text, pattern made faint). A screenshot of the *live* Streamlit page could not be captured (headless Chrome
+returned a blank page while the websocket app loaded), so widget layout is checked with AppTest only.

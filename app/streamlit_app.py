@@ -1,27 +1,14 @@
 """mediScan UI.  streamlit run app/streamlit_app.py"""
 
 import streamlit as st
+from theme import css, hero_html, section
 
 from mediscan.constants import DISCLAIMER
 from mediscan.predict import Predictor, label_for
 
 st.set_page_config(page_title="mediScan", page_icon="🩺", layout="wide")
 
-st.markdown(
-    """
-    <style>
-    .block-container {padding-top: 2rem; max-width: 1150px;}
-    .hero {font-size: 2.4rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0;}
-    .tag {color: #6b7280; margin-top: 0; margin-bottom: 1rem;}
-    .top-card {border: 1px solid rgba(128,128,128,.3); border-radius: 14px;
-               padding: 1.1rem 1.3rem; margin-bottom: .8rem;}
-    .top-card .name {font-size: 1.5rem; font-weight: 650;}
-    .top-card .score {font-size: 2.2rem; font-weight: 700;}
-    .row-name {font-size: .95rem; margin-bottom: -.35rem;}
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+st.markdown(css(), unsafe_allow_html=True)
 
 EXAMPLES = {
     "Skin rash": ["itching", "skin_rash", "nodal_skin_eruptions"],
@@ -69,17 +56,14 @@ with st.sidebar:
     )
 
 # ---------- header ----------
-st.markdown('<p class="hero">🩺 mediScan</p>', unsafe_allow_html=True)
-st.markdown(
-    '<p class="tag">Which conditions are consistent with your symptoms?</p>', unsafe_allow_html=True
-)
-st.warning(DISCLAIMER, icon="⚠️")
+st.markdown(hero_html(), unsafe_allow_html=True)
+st.markdown(f'<div class="disclaimer"><b>Important.</b> {DISCLAIMER}</div>', unsafe_allow_html=True)
 
 left, right = st.columns([5, 6], gap="large")
 
 # ---------- input ----------
-with left:
-    st.subheader("1. Your symptoms")
+with left, st.container(border=True):
+    st.markdown(section(1, "Your symptoms"), unsafe_allow_html=True)
     tab_pick, tab_text = st.tabs(["Pick from list", "Describe in words"])
     with tab_pick:
         st.multiselect(
@@ -119,8 +103,8 @@ with left:
         st.caption("Not recognised, so ignored: " + ", ".join(f"“{u}”" for u in unmatched))
 
 # ---------- results ----------
-with right:
-    st.subheader("2. What fits")
+with right, st.container(border=True):
+    st.markdown(section(2, "Conditions that fit"), unsafe_allow_html=True)
     if not symptoms and not text:
         st.info("Pick or describe at least one symptom to see results.")
     else:
@@ -142,7 +126,7 @@ with right:
         else:
             top, rest = res.predictions[0], res.predictions[1:]
             st.markdown(
-                f'<div class="top-card"><div class="name">{top["disease"]}</div>'
+                f'<div class="top-card"><div class="label">Best match</div><div class="name">{top["disease"]}</div>'
                 f'<div class="score">{top["probability"]:.0%}</div></div>',
                 unsafe_allow_html=True,
             )
@@ -159,7 +143,7 @@ with right:
             )
 
             if res.followups:
-                st.subheader("3. Does any of this also apply?")
+                st.markdown(section(3, "Does any of this also apply?"), unsafe_allow_html=True)
                 for f in res.followups:
                     st.button(
                         f"＋ {f['question']}",
@@ -168,3 +152,9 @@ with right:
                         args=(f["symptom"],),
                         use_container_width=True,
                     )
+
+st.markdown(
+    '<div class="footer">mediScan is an educational project, not a medical device. '
+    "Built on a public synthetic dataset; artwork is original and drawn in code.</div>",
+    unsafe_allow_html=True,
+)
