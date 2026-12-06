@@ -1,0 +1,117 @@
+{
+ "selection_metric": "mean top-3 over ['drop3', 'keep3', 'keep2', 'keep1']",
+ "candidates": {
+  "bernoulli_nb": 0.6458059210526316,
+  "logreg": 0.7234375000000001,
+  "random_forest": 0.7879111842105262
+ },
+ "best_vs_runner_up": {
+  "best": "random_forest",
+  "runner_up": "logreg",
+  "paired_diff_ci95": [
+   0.05271381578947368,
+   0.07779605263157895
+  ]
+ },
+ "temperature": 0.535089479667635,
+ "ece_raw": {
+  "drop2": 0.42349780701754386,
+  "keep2": 0.2827072368421053
+ },
+ "ece_tempered": {
+  "drop2": 0.12549633340323282,
+  "keep2": 0.06206207974202527
+ },
+ "top3_tempered": {
+  "drop2": 1.0,
+  "drop3": 0.9921052631578947,
+  "keep1": 0.5434210526315789,
+  "keep2": 0.7595394736842105,
+  "keep3": 0.8565789473684211
+ },
+ "top1_tempered": {
+  "drop2": 0.9559210526315789,
+  "drop3": 0.8957236842105263,
+  "keep1": 0.3960526315789474,
+  "keep2": 0.5707236842105263,
+  "keep3": 0.6990131578947368
+ },
+ "confidence": {
+  "tau_high": 0.65,
+  "tau_low": 0.5,
+  "min_margin_high": 0.3,
+  "by_symptom_count": {
+   "1": {
+    "high": {
+     "accuracy": null,
+     "share": 0.0
+    },
+    "medium": {
+     "accuracy": null,
+     "share": 0.0
+    },
+    "low": {
+     "accuracy": 0.5024630541871922,
+     "share": 1.0
+    }
+   },
+   "2": {
+    "high": {
+     "accuracy": null,
+     "share": 0.0
+    },
+    "medium": {
+     "accuracy": 0.7838628762541806,
+     "share": 0.6133333333333333
+    },
+    "low": {
+     "accuracy": 0.40450928381962864,
+     "share": 0.38666666666666666
+    }
+   },
+   "3": {
+    "high": {
+     "accuracy": 0.9745162812647475,
+     "share": 0.5576315789473684
+    },
+    "medium": {
+     "accuracy": 0.5672082717872969,
+     "share": 0.1781578947368421
+    },
+    "low": {
+     "accuracy": 0.3834661354581673,
+     "share": 0.26421052631578945
+    }
+   },
+   "4+": {
+    "high": {
+     "accuracy": 0.9964698331193839,
+     "share": 0.9058139534883721
+    },
+    "medium": {
+     "accuracy": 0.7416267942583732,
+     "share": 0.06075581395348837
+    },
+    "low": {
+     "accuracy": 0.6434782608695652,
+     "share": 0.03343023255813953
+    }
+   }
+  },
+  "overall": {
+   "high": {
+    "accuracy": 0.9875835721107927,
+    "share": 0.3444078947368421
+   },
+   "medium": {
+    "accuracy": 0.736424649176327,
+    "share": 0.2156578947368421
+   },
+   "low": {
+    "accuracy": 0.4649319575295349,
+    "share": 0.4399342105263158
+   }
+  }
+ },
+ "protocol": "10x repeated stratified 5-fold CV, 304 unique rows; temperature fitted in-sample on the pooled out-of-fold corrupted predictions"
+}

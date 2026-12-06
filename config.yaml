@@ -1,0 +1,7 @@
+seed: 42
+cv_folds: 5
+top_k: 5
+paths:
+  raw_train: data/raw/Training.csv
+  clean: data/processed/clean.csv
+  symptoms: data/vocab/symptoms.json

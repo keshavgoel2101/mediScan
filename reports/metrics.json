@@ -1,0 +1,94 @@
+{
+ "protocol": {
+  "cv": "RepeatedStratifiedKFold",
+  "n_splits": 5,
+  "n_repeats": 20,
+  "seed": 42,
+  "n_rows": 304,
+  "n_classes": 41,
+  "holdout": null
+ },
+ "note": "Clean-input CV is a ceiling: most unique rows are subsets of same-disease rows. Robustness (Phase 4) is the main evaluation.",
+ "models": {
+  "dummy": {
+   "top1": {
+    "mean": 0.02302631578947368,
+    "std": 3.5595774664122295e-18
+   },
+   "top3": {
+    "mean": 0.07894736842105263,
+    "std": 0.0
+   },
+   "top5": {
+    "mean": 0.13486842105263155,
+    "std": 2.8476619731297836e-17
+   },
+   "log_loss": {
+    "mean": 3.7046992148163005,
+    "std": 2.278129578503827e-16
+   },
+   "seconds": 0.0,
+   "smoke_testing_csv_top1_NOT_A_METRIC": 0.023809523809523808
+  },
+  "bernoulli_nb": {
+   "top1": {
+    "mean": 0.9768092105263158,
+    "std": 0.004945739071298089
+   },
+   "top3": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "top5": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "log_loss": {
+    "mean": 0.07567287405941908,
+    "std": 0.005468429659085153
+   },
+   "seconds": 0.1,
+   "smoke_testing_csv_top1_NOT_A_METRIC": 0.9761904761904762
+  },
+  "logreg": {
+   "top1": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "top3": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "top5": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "log_loss": {
+    "mean": 0.3175016514500038,
+    "std": 0.0008535927649185749
+   },
+   "seconds": 0.8,
+   "smoke_testing_csv_top1_NOT_A_METRIC": 1.0
+  },
+  "random_forest": {
+   "top1": {
+    "mean": 0.9998355263157895,
+    "std": 0.0007355486768091375
+   },
+   "top3": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "top5": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "log_loss": {
+    "mean": 0.2824549469332912,
+    "std": 0.0026631690118280736
+   },
+   "seconds": 16.6,
+   "smoke_testing_csv_top1_NOT_A_METRIC": 0.9761904761904762
+  }
+ }
+}

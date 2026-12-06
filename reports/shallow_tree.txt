@@ -1,0 +1,10 @@
+|--- pain_behind_the_eyes <= 0.50
+|   |--- red_spots_over_body <= 0.50
+|   |   |--- rusty_sputum <= 0.50
+|   |   |   |--- class: Hepatitis D
+|   |   |--- rusty_sputum >  0.50
+|   |   |   |--- class: Pneumonia
+|   |--- red_spots_over_body >  0.50
+|   |   |--- class: Chicken pox
+|--- pain_behind_the_eyes >  0.50
+|   |--- class: Dengue

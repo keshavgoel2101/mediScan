@@ -1,0 +1,50 @@
+{
+ "n_rows": 1200,
+ "n_unique_texts": 1153,
+ "baseline_tfidf_logreg_cv5": {
+  "top1": 0.9775,
+  "top3": 0.9975,
+  "top5": 0.9991666666666666
+ },
+ "bridge_matcher_plus_structured_model": {
+  "all_rows": {
+   "top1": 0.48,
+   "top3": 0.5983333333333334,
+   "top5": 0.6566666666666666
+  },
+  "rows_with_matches": {
+   "top1": 0.5449385052034059,
+   "top3": 0.6792809839167455,
+   "top5": 0.7455061494796594
+  },
+  "coverage": 0.8808333333333334,
+  "mean_matched_symptoms": 2.7533333333333334,
+  "mean_matched_given_match": 3.1258278145695364,
+  "per_disease_top3": {
+   "Psoriasis": 0.34,
+   "Varicose Veins": 0.52,
+   "Typhoid": 0.28,
+   "Chicken pox": 0.58,
+   "Impetigo": 0.42,
+   "Dengue": 0.26,
+   "Fungal infection": 0.9,
+   "Common Cold": 0.48,
+   "Pneumonia": 0.84,
+   "Dimorphic Hemorrhoids": 0.48,
+   "Arthritis": 0.9,
+   "Acne": 1.0,
+   "Bronchial Asthma": 1.0,
+   "Hypertension": 1.0,
+   "Migraine": 0.9,
+   "Cervical spondylosis": 0.96,
+   "Jaundice": 1.0,
+   "Malaria": 1.0,
+   "urinary tract infection": 0.08,
+   "allergy": 0.24,
+   "gastroesophageal reflux disease": 0.58,
+   "drug reaction": 0.28,
+   "peptic ulcer disease": 0.3,
+   "diabetes": 0.02
+  }
+ }
+}
