@@ -1,3 +1,5 @@
+from pathlib import Path
+
 DISCLAIMER = (
     "mediScan is an educational project and is not a medical device. Its output is not a "
     "diagnosis and must not replace advice from a qualified healthcare professional. If you "
@@ -52,3 +54,15 @@ QUESTION_TEMPLATES = {
 }
 # Sensitive or risk-factor items are not asked as follow-ups.
 FOLLOWUP_EXCLUDED = frozenset({"extra_marital_contacts"})
+
+
+def find_root(marker: str = "data/vocab/symptoms.json") -> Path:
+    """Locate project root whether running from src/ or installed into site-packages."""
+    src_root = Path(__file__).resolve().parents[2]
+    if (src_root / marker).exists():
+        return src_root
+    cwd = Path.cwd().resolve()
+    for candidate in (cwd, *cwd.parents):
+        if (candidate / marker).exists():
+            return candidate
+    return src_root

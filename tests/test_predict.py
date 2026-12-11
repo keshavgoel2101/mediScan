@@ -169,3 +169,17 @@ def test_saved_model_reproduces_in_fresh_process():
 def test_extra_text_triggers_emergency_for_list_input(predictor):
     r = predictor.predict_topk(["fever"], extra_text="my father fainted")
     assert r.urgency == "emergency"
+
+
+def test_find_root_falls_back_to_cwd_when_installed(tmp_path, monkeypatch):
+    from mediscan import constants
+
+    fake_pkg = tmp_path / "venv" / "lib" / "site-packages" / "mediscan" / "constants.py"
+    fake_pkg.parent.mkdir(parents=True)
+    fake_pkg.write_text("")
+    repo = tmp_path / "repo"
+    (repo / "data" / "vocab").mkdir(parents=True)
+    (repo / "data" / "vocab" / "symptoms.json").write_text("[]")
+    monkeypatch.setattr(constants, "__file__", str(fake_pkg))
+    monkeypatch.chdir(repo)
+    assert constants.find_root() == repo.resolve()

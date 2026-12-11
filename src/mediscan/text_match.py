@@ -12,7 +12,9 @@ from pathlib import Path
 
 from rapidfuzz import fuzz, process
 
-ROOT = Path(__file__).resolve().parents[2]
+from mediscan.constants import find_root
+
+ROOT = find_root()
 DEFAULT_VOCAB = ROOT / "data" / "vocab" / "symptoms.json"
 DEFAULT_SYNONYMS = ROOT / "data" / "vocab" / "synonyms.json"
 

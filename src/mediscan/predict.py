@@ -18,12 +18,13 @@ from mediscan.constants import (
     RED_FLAG_EMERGENCY,
     RED_FLAG_SYMPTOMS,
     SYMPTOM_LABELS,
+    find_root,
 )
 from mediscan.features import SymptomEncoder
 from mediscan.select_model import apply_temperature, confidence_flag
 from mediscan.text_match import SymptomMatcher
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = find_root()
 DEFAULT_ARTIFACT = ROOT / "models" / "mediscan_v1.joblib"
 MIN_GAIN = 0.02  # nats; below this a follow-up question is noise
 NO_MATCH_MESSAGE = "No known symptoms were recognised. Try rephrasing or pick from the list."
