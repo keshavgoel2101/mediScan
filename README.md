@@ -1,22 +1,30 @@
 # mediScan
 
+[![CI](https://github.com/keshavgoel2101/mediScan/actions/workflows/ci.yml/badge.svg)](https://github.com/keshavgoel2101/mediScan/actions/workflows/ci.yml)
+
+**Live Demo:** https://mediscan-4287mveny9ze2thmfemymz.streamlit.app/
+
 Educational ML project: enter symptoms, get the **top-k conditions consistent with them**, a confidence flag, follow-up questions and a red-flag banner (limited keyword list).
 
 > mediScan is an educational project and is not a medical device. Its output is not a diagnosis and must not replace advice from a qualified healthcare professional. If you have severe, worsening, or emergency symptoms (e.g., chest pain, difficulty breathing, confusion, severe bleeding), contact emergency services immediately.
 
 ## Quickstart
+`models/mediscan_v1.joblib` is included in the repo, so you can run the app immediately after installing:
 ```bash
 uv venv --python 3.12 && source .venv/bin/activate
 uv pip install -e ".[dev,app]"
-# data: see data/raw/README.md (Training.csv, Testing.csv)
+PYTHONPATH=src streamlit run app/streamlit_app.py   # UI
+PYTHONPATH=src uvicorn mediscan.api:app --reload    # optional REST API (/predict, /symptoms, /health)
+pytest -q --cov=mediscan && ruff check .
+```
+
+To retrain from scratch (requires raw data; see `data/raw/README.md`):
+```bash
 PYTHONPATH=src python -m mediscan.data              # clean + dedupe -> data/processed/clean.csv
 PYTHONPATH=src python -m mediscan.train             # baseline CV  -> reports/metrics.json
 PYTHONPATH=src python -m mediscan.evaluate          # robustness   -> reports/model_comparison.md (~4 min)
 PYTHONPATH=src python -m mediscan.select_model      # select, calibrate, save models/mediscan_v1.joblib
-PYTHONPATH=src streamlit run app/streamlit_app.py   # UI
-PYTHONPATH=src uvicorn mediscan.api:app --reload    # optional REST API (/predict, /symptoms, /health)
 PYTHONPATH=src python -m mediscan.text_experiment   # optional: needs data/raw/Symptom2Disease.csv
-pytest -q --cov=mediscan && ruff check .
 ```
 
 ## Results
