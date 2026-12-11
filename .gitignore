@@ -6,6 +6,7 @@ __pycache__/
 data/raw/
 data/processed/
 models/*.joblib
+!models/mediscan_v1.joblib
 reports/figures/
 *.egg-info/
 .DS_Store
